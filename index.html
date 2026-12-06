@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STIG Engine — What it is</title>
+<meta name="description" content="STIG Engine is a tool that takes the grind out of Windows security compliance: it reads the official benchmarks, checks a whole fleet at once, fixes what's broken, proves it did, and lets you ask questions in plain words.">
+<style>
+  :root{
+    --bg:#0a0f17; --surface:#111826; --surface2:#162133; --line:#243246;
+    --fg:#e7edf5; --muted:#9aa6b6; --faint:#6f7a8c;
+    --blue:#6CB2FF; --amber:#E8B65A; --green:#4CB87A; --violet:#8B7CF6;
+    --accent:#198C4E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--fg);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+
+  /* hero */
+  header.hero{
+    position:relative; text-align:center; padding:72px 24px 56px;
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 0%, rgba(25,140,78,.18), transparent 70%),
+      radial-gradient(circle, rgba(46,160,90,.18) 1.6px, transparent 2px);
+    background-size:auto, 30px 24px;
+    border-bottom:1px solid var(--line);
+  }
+  .logo{width:92px;height:92px;filter:drop-shadow(0 0 24px rgba(46,200,110,.45))}
+  h1{font-size:46px;font-weight:800;letter-spacing:-1px;margin:10px 0 2px}
+  .slogan{font-size:22px;font-weight:700;word-spacing:12px}
+  .slogan .c1{color:var(--blue)}.slogan .c2{color:var(--amber)}
+  .slogan .c3{color:var(--green)}.slogan .c4{color:var(--violet)}
+  .lede{color:var(--fg);font-size:18px;font-weight:600;margin-top:14px}
+  .sub{color:var(--muted);font-size:14px;margin-top:6px}
+
+  section{padding:40px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:24px;font-weight:700;margin-bottom:14px}
+  h2 .n{color:var(--faint);font-weight:700;margin-right:10px;font-variant-numeric:tabular-nums}
+  p{color:#d5dbe4;margin-bottom:14px;font-size:16px}
+  p.big{font-size:17px}
+  strong{color:#fff}
+
+  /* four-step cards */
+  .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:8px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px}
+  .step .k{font-size:15px;font-weight:800;letter-spacing:.3px}
+  .step.s1 .k{color:var(--blue)}.step.s2 .k{color:var(--amber)}
+  .step.s3 .k{color:var(--green)}.step.s4 .k{color:var(--violet)}
+  .step p{font-size:14.5px;color:var(--muted);margin:6px 0 0}
+
+  /* ask examples */
+  .ask{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin-top:10px}
+  .ask .row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .ask .row:last-child{border-bottom:0}
+  .ask .q{color:var(--violet);font-weight:700;white-space:nowrap}
+  .ask .a{color:var(--muted);font-size:15px}
+
+  ul.plain{list-style:none;margin:6px 0 0}
+  ul.plain li{position:relative;padding-left:22px;margin-bottom:8px;color:#d5dbe4}
+  ul.plain li:before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:2px;background:var(--green)}
+
+  .callout{background:var(--surface2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:16px 18px;margin-top:8px}
+  .callout p{margin:0;color:#d5dbe4}
+
+  footer{padding:34px 0 60px;text-align:center}
+  footer .tag{font-size:13px;color:var(--faint);line-height:1.8}
+  footer .by{color:var(--muted);font-weight:600;margin-bottom:8px}
+  .pill{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--muted);margin:3px}
+
+  @media(max-width:620px){
+    h1{font-size:36px}.slogan{font-size:18px}.steps{grid-template-columns:1fr}
+    .ask .row{flex-direction:column;gap:3px}.ask .q{white-space:normal}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="STIG Engine logo">
+    <path d="M60 104 V76 a48 48 0 0 1 96 0 V104" fill="none" stroke="#6CB2FF" stroke-width="20" stroke-linecap="round"/>
+    <rect x="22" y="96" width="172" height="134" rx="24" fill="#2F78C8" stroke="#6CB2FF" stroke-width="8"/>
+    <circle cx="108" cy="150" r="14" fill="#0F1B2D"/>
+    <path d="M100 156 h16 l-3 34 h-10 z" fill="#0F1B2D"/>
+    <path d="M184 118 L244 140 V182 C244 210 220 234 184 248 C148 234 124 210 124 182 V140 Z" fill="#198C4E" stroke="#6CB2FF" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M160 180 l17 17 l31 -35" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <h1>STIG Engine</h1>
+  <div class="slogan"><span class="c1">Check.</span> <span class="c2">Fix.</span> <span class="c3">Verify.</span> <span class="c4">Ask.</span></div>
+  <p class="lede">Security compliance for Windows fleets, in plain language.</p>
+  <p class="sub">A reference page — free to read. Developed by Mohan Karki.</p>
+</header>
+
+<main class="wrap">
+
+  <section id="what">
+    <h2><span class="n">01</span>What it is</h2>
+    <p class="big">STIG Engine is a tool that takes the grind out of Windows security compliance. It reads the
+      official security benchmarks, checks a whole fleet of machines at once over the network, fixes what's
+      broken, and proves it did — and it lets you ask questions about any of it in plain words.</p>
+    <p>A STIG (Security Technical Implementation Guide) is a published set of hardening rules for a system:
+      how the registry, audit policy, user rights and dozens of other settings should be configured to be
+      secure. There can be hundreds of rules per machine, and they change every few months as new revisions
+      come out.</p>
+  </section>
+
+  <section id="why">
+    <h2><span class="n">02</span>Why I built it</h2>
+    <p>Applying those rules by hand, one machine at a time, eats days — and then you have to prove you did it,
+      machine by machine, in a format an auditor accepts. It's repetitive, it's error-prone, and it never
+      really ends, because the next revision is always coming.</p>
+    <p>STIG Engine was built to turn that week of manual work into an afternoon, and to make the result
+      something you can trust and hand to someone else. You point it at a list of machines, it does the work
+      in parallel, and it writes a record of exactly what it found and what it changed.</p>
+  </section>
+
+  <section id="how">
+    <h2><span class="n">03</span>How it works</h2>
+    <p>Four steps, which is where the name's tagline comes from:</p>
+    <div class="steps">
+      <div class="step s1"><div class="k">CHECK</div><p>Reads the official benchmark and scans each machine against every rule, local or across a fleet over the network — reporting the real state, not a guess.</p></div>
+      <div class="step s2"><div class="k">FIX</div><p>Applies the correct setting to the rules that fail. A dry run shows exactly what would change first, so nothing is a surprise.</p></div>
+      <div class="step s3"><div class="k">VERIFY</div><p>Re-checks after fixing and produces the evidence — reports and checklists you can keep, compare over time, or hand to an auditor.</p></div>
+      <div class="step s4"><div class="k">ASK</div><p>An assistant built in: ask why a rule failed, what an error means, or how to fix something, in plain words.</p></div>
+    </div>
+  </section>
+
+  <section id="ai">
+    <h2><span class="n">04</span>The assistant inside it</h2>
+    <p>This is the part that points at where the field is going. Instead of digging through documentation,
+      you ask the tool in plain words, and it answers using what it actually found on your machines:</p>
+    <div class="ask">
+      <div class="row"><span class="q">“Why did this rule fail?”</span><span class="a">It reads the machine's real state and explains the gap in plain language.</span></div>
+      <div class="row"><span class="q">“What's this GPO conflict?”</span><span class="a">It explains where a Group Policy setting overrides the rule, and what that means.</span></div>
+      <div class="row"><span class="q">“What does this error mean?”</span><span class="a">It translates the raw error into what went wrong and what to do next.</span></div>
+      <div class="row"><span class="q">“How do I fix it?”</span><span class="a">It suggests the fix — and can run the local read-only checks itself.</span></div>
+    </div>
+    <p style="margin-top:16px">The shift that matters: you don't write the command, you describe what you want.
+      For years we've bent to the machine — exact syntax, exact clicks. Tools like this flip that, so the
+      machine bends to us through loose words, spoken or typed. Less interaction, more result.</p>
+  </section>
+
+  <section id="who">
+    <h2><span class="n">05</span>Who it's for</h2>
+    <ul class="plain">
+      <li>System administrators who have to keep a fleet of Windows machines compliant and can't do it by hand.</li>
+      <li>Security and compliance teams who need evidence, not just "it's done."</li>
+      <li>Anyone curious about how plain-language assistants are starting to sit on top of complex technical systems.</li>
+    </ul>
+    <div class="callout" style="margin-top:18px">
+      <p>Built on PowerShell and a Windows desktop interface, STIG Engine runs on standard Windows
+      administration plumbing (WinRM) and the publicly available benchmarks — no special agent to install on
+      every machine.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="by">STIG Engine — developed by Mohan Karki</div>
+  <div>
+    <span class="pill">Windows security compliance</span>
+    <span class="pill">Fleet-wide, over the network</span>
+    <span class="pill">Plain-language assistant</span>
+  </div>
+  <p class="tag" style="margin-top:18px">
+    This page is free to read and share for reference and educational use.<br>
+    STIG Engine is an independent product. It is not affiliated with, endorsed by, or sponsored by DISA or the
+    U.S. government. “STIG” and “SCAP” refer to publicly available security standards.
+  </p>
+</footer>
+
+</body>
+</html>
