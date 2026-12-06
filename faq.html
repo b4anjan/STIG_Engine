@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ &amp; About — STIG Engine</title>
+<meta name="description" content="Common questions about STIG Engine: what a STIG is, whether it needs an agent, which systems it covers, how exceptions work, and its relationship to DISA.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav"><div class="wrap row">
+  <a class="brand" href="index.html"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M60 104 V76 a48 48 0 0 1 96 0 V104" fill="none" stroke="#6CB2FF" stroke-width="20" stroke-linecap="round"/><rect x="22" y="96" width="172" height="134" rx="24" fill="#2F78C8" stroke="#6CB2FF" stroke-width="8"/><circle cx="108" cy="150" r="14" fill="#0F1B2D"/><path d="M100 156 h16 l-3 34 h-10 z" fill="#0F1B2D"/><path d="M184 118 L244 140 V182 C244 210 220 234 184 248 C148 234 124 210 124 182 V140 Z" fill="#198C4E" stroke="#6CB2FF" stroke-width="10" stroke-linejoin="round"/><path d="M160 180 l17 17 l31 -35" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>STIG Engine</a>
+  <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('m').classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101e30" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <nav id="m"><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a class="active" href="faq.html">FAQ</a></nav>
+  <a class="btn primary cta" href="how-it-works.html">See how it works</a>
+</div></header>
+
+<div class="phead"><div class="wrap in">
+  <div class="kicker">FAQ &amp; About</div>
+  <h1>Questions, answered plainly</h1>
+  <p>The things people ask first about STIG Engine — what it is, what it needs, and where it fits.</p>
+</div></div>
+
+<section><div class="wrap">
+  <div class="faq">
+    <details class="q" open><summary>What is a STIG?<span class="pl"></span></summary><div class="ans">A STIG (Security Technical Implementation Guide) is a published set of hardening rules for a system: how the registry, audit policy, user rights and many other settings should be configured to be secure. There can be hundreds of rules for a single machine, and they're revised periodically. STIG Engine reads these benchmarks and applies them for you.</div></details>
+
+    <details class="q"><summary>Does it install an agent on every machine?<span class="pl"></span></summary><div class="ans">No. STIG Engine works over WinRM, the remote-management service already built into Windows, so there's nothing to install on each target. You run it from one place and point it at the machines you manage.</div></details>
+
+    <details class="q"><summary>Will it change my machines without warning?<span class="pl"></span></summary><div class="ans">No. A dry run writes nothing and shows exactly what would change first. The live run only applies changes you've chosen to make, and every change is recorded. Always test on a representative machine and keep a rollback position — a snapshot, a backup, or a known-good Group Policy.</div></details>
+
+    <details class="q"><summary>What if a machine has to stay different on purpose?<span class="pl"></span></summary><div class="ans">Record a documented exception: the rule, the machines or OU it applies to, a justification, who approved it, and an expiry date. STIG Engine still checks that rule and shows it as an exception on reports, but never changes it until the exception expires.</div></details>
+
+    <details class="q"><summary>Which systems does it cover?<span class="pl"></span></summary><div class="ans">STIG Engine focuses on Windows — desktops and servers — using the published Windows benchmarks. It's built on PowerShell and a Windows desktop interface.</div></details>
+
+    <details class="q"><summary>What does the assistant actually do?<span class="pl"></span></summary><div class="ans">It answers questions about your results in plain words — why a rule failed on a host, what a Group Policy conflict means, what a raw error is telling you, and how to fix something. It works from what the run found on your machines, and it can run the read-only checks itself. It doesn't make changes on its own.</div></details>
+
+    <details class="q"><summary>Is it affiliated with DISA or the government?<span class="pl"></span></summary><div class="ans">No. STIG Engine is an independent product. It is not affiliated with, endorsed by, or sponsored by DISA or the U.S. government. It reads the publicly available STIG and SCAP benchmarks, which are free for anyone to download and use.</div></details>
+
+    <details class="q"><summary>Who made it?<span class="pl"></span></summary><div class="ans">STIG Engine is developed by Mohan Karki. This site is a free reference about the tool; the application source code isn't published here.</div></details>
+  </div>
+
+  <div style="margin-top:56px" class="prose">
+    <h3>About STIG Engine</h3>
+    <p>STIG Engine started as a way to take the grind out of Windows security compliance: applying hundreds of hardening rules by hand, one machine at a time, and then proving it, takes days and never really ends. The goal was to turn a week of that into an afternoon, and to make the result something you can trust and hand to someone else.</p>
+    <p>The part that points further ahead is the assistant. For years we've bent to the machine with exact syntax and exact clicks. STIG Engine is a small example of the reverse: you describe what you want in loose words, and the tool does the work and explains itself. Less interaction, more result.</p>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="band">
+  <div class="t"><h2>Start with the overview</h2><p>A two-minute tour of what STIG Engine is and how a run works.</p></div>
+  <div class="acts"><a class="btn light" href="index.html">Overview</a><a class="btn onink" href="how-it-works.html">How it works</a></div>
+</div></div></section>
+
+<footer class="ft"><div class="wrap">
+  <div class="top">
+    <div><a class="brand" href="index.html" style="color:#fff"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M60 104 V76 a48 48 0 0 1 96 0 V104" fill="none" stroke="#6CB2FF" stroke-width="20" stroke-linecap="round"/><rect x="22" y="96" width="172" height="134" rx="24" fill="#2F78C8" stroke="#6CB2FF" stroke-width="8"/><circle cx="108" cy="150" r="14" fill="#0F1B2D"/><path d="M100 156 h16 l-3 34 h-10 z" fill="#0F1B2D"/><path d="M184 118 L244 140 V182 C244 210 220 234 184 248 C148 234 124 210 124 182 V140 Z" fill="#198C4E" stroke="#6CB2FF" stroke-width="10" stroke-linejoin="round"/><path d="M160 180 l17 17 l31 -35" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>STIG Engine</a>
+      <p class="about">Security compliance for Windows fleets, in plain language.</p></div>
+    <div><h4>Product</h4><ul><li><a href="index.html">Overview</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="features.html">Features</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+    <div><h4>More</h4><ul><li><a href="how-it-works.html#ask">The assistant</a></li><li><a href="features.html">Features</a></li></ul></div>
+  </div>
+  <p class="legal"><span class="by">STIG Engine — developed by Mohan Karki.</span> Free to read and share for reference and educational use. Not affiliated with, endorsed by, or sponsored by DISA or the U.S. government. “STIG” and “SCAP” refer to publicly available security standards.</p>
+</div></footer>
+
+</body>
+</html>
