@@ -56,7 +56,7 @@ img,svg{display:block}
   color:#cdd8e6;position:relative;overflow:hidden;border-bottom:1px solid #0a1524}
 .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(130,160,200,.10) 1px,transparent 1.4px);background-size:26px 26px;opacity:.5;pointer-events:none}
 section.hero{padding:0}
-.hero-banner{position:relative;padding-top:24px;display:none}
+.fleet-art{max-width:780px;margin-top:36px}
 /* hero banner art (phones): fleet turns green as the scan passes */
 .banner-art{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(130,160,200,.18);box-shadow:0 18px 50px rgba(0,0,0,.35)}
 .banner-art .beam{animation:bscan 7s .05s infinite linear}
@@ -254,7 +254,8 @@ footer.ft .legal .by{color:#cdd9e8;font-weight:600}
   .nav .cta{display:none}
   .fgrid{grid-template-columns:1fr}.stats .in{grid-template-columns:1fr 1fr}
   .pipe{grid-template-columns:1fr}
-  .hero-banner{display:block}.hero-banner + .grid{padding-top:28px}.hero-banner + .grid .slog{display:none}
+  .hero .intro{display:flex;flex-direction:column;align-items:flex-start}
+  .hero .slog{order:-1;margin:0 0 18px;font-size:23px;word-spacing:6px}
   .nav nav.open .nav-contact{display:block}
   .form .two{grid-template-columns:1fr}
   .band{padding:34px 26px}.band .acts .btn{flex:1}
