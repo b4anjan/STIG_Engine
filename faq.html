@@ -50,7 +50,7 @@
 
     <details class="q"><summary>Which systems does it cover?<span class="pl"></span></summary><div class="ans">STIG Engine focuses on Windows — desktops and servers — using the published Windows benchmarks. It's built on PowerShell and a Windows desktop interface.</div></details>
 
-    <details class="q"><summary>What does the assistant actually do?<span class="pl"></span></summary><div class="ans">It answers questions about your results in plain words — why a rule failed on a host, what a Group Policy conflict means, what a raw error is telling you, and how to fix something. It works from what the run found on your machines, and it can run the read-only checks itself. It doesn't make changes on its own.</div></details>
+    <details class="q"><summary>What does the assistant actually do?<span class="pl"></span></summary><div class="ans">It answers questions about your results in plain words — why a rule failed on a host, what a Group Policy conflict means, what a raw error is telling you, and how to fix something. It works from what the run found on your machines, and it can run the read-only checks itself. It doesn't make changes on its own, and it doesn't send anything outside your network.</div></details>
 
     <details class="q"><summary>Is it affiliated with DISA or the government?<span class="pl"></span></summary><div class="ans">No. STIG Engine is an independent product. It is not affiliated with, endorsed by, or sponsored by DISA or the U.S. government. It reads the publicly available STIG and SCAP benchmarks, which are free for anyone to download and use.</div></details>
 
@@ -64,6 +64,7 @@
       <div class="box"><h3>Where it runs</h3><ul><li>One Windows admin workstation</li><li>Windows PowerShell 5.1, built into Windows</li><li>No third-party libraries or add-ons to install</li></ul></div>
       <div class="box"><h3>What it manages</h3><ul><li>Windows 10 and 11 desktops</li><li>Windows Server 2019 and 2022</li><li>Machines reachable over WinRM, Windows' built-in remote management</li><li>No agent installed on any target</li></ul></div>
       <div class="box"><h3>Permissions and safety</h3><ul><li>An account with administrator rights on the target machines</li><li>Dry run first: nothing is written until you choose to apply</li><li>Every change recorded, host by host</li></ul></div>
+      <div class="box"><h3>Your data</h3><ul><li>The assistant doesn't send anything outside your network</li><li>Results export as STIG Viewer checklists (.ckl / .cklb) and CSV</li></ul></div>
     </div>
   </div>
 
