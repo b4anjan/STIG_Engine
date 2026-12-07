@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — STIG Engine</title>
+<meta name="description" content="Request a demo of STIG Engine or ask a question. Messages go straight to the developer.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0d1a2b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STIG Engine">
+<meta property="og:title" content="Contact — STIG Engine">
+<meta property="og:description" content="Request a demo of STIG Engine or ask a question. Messages go straight to the developer.">
+<meta property="og:url" content="https://b4anjan.github.io/STIG_Engine/contact.html">
+<meta property="og:image" content="https://b4anjan.github.io/STIG_Engine/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="STIG Engine — Check. Fix. Verify. Ask.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://b4anjan.github.io/STIG_Engine/contact.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav"><div class="wrap row">
+  <a class="brand" href="index.html"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M60 104 V76 a48 48 0 0 1 96 0 V104" fill="none" stroke="#6CB2FF" stroke-width="20" stroke-linecap="round"/><rect x="22" y="96" width="172" height="134" rx="24" fill="#2F78C8" stroke="#6CB2FF" stroke-width="8"/><circle cx="108" cy="150" r="14" fill="#0F1B2D"/><path d="M100 156 h16 l-3 34 h-10 z" fill="#0F1B2D"/><path d="M184 118 L244 140 V182 C244 210 220 234 184 248 C148 234 124 210 124 182 V140 Z" fill="#198C4E" stroke="#6CB2FF" stroke-width="10" stroke-linejoin="round"/><path d="M160 180 l17 17 l31 -35" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>STIG Engine</a>
+  <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('m').classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101e30" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <nav id="m"><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="faq.html">FAQ</a><a class="nav-contact active" href="contact.html">Contact</a></nav>
+  <a class="btn primary cta" href="contact.html">Request a demo</a>
+</div></header>
+
+<div class="phead"><div class="wrap in">
+  <div class="kicker">Contact</div>
+  <h1>Talk to us about STIG Engine</h1>
+  <p>Request a live demo, ask how it would fit your environment, or ask anything else. Your message goes straight to the developer.</p>
+</div></div>
+
+<section><div class="wrap contact">
+  <form class="form" id="cform" novalidate>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <div class="two">
+      <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required><div class="err">Please enter your name.</div></div>
+      <div><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required><div class="err">Please enter an email address we can reply to, like name@company.com.</div></div>
+    </div>
+    <div class="two">
+      <div><label for="org">Organization <span class="opt">(optional)</span></label><input id="org" name="organization" autocomplete="organization"></div>
+      <div><label for="fleet">Windows machines you manage <span class="opt">(optional)</span></label>
+        <select id="fleet" name="fleet_size"><option value="">Choose a range</option><option>Under 50</option><option>50–250</option><option>250–1,000</option><option>Over 1,000</option><option>Not sure</option></select></div>
+    </div>
+    <div><label for="topic">What can we help with?</label>
+      <select id="topic" name="topic"><option value="demo">Request a demo</option><option value="question">Ask a question</option><option value="pricing">Pricing and licensing</option><option value="other">Something else</option></select></div>
+    <div><label for="msg">Message</label><textarea id="msg" name="message" required placeholder="A line about your environment helps: how many machines, which STIGs you work with, and what you'd like to see."></textarea><div class="err">Please add a short message.</div></div>
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn primary" type="submit" id="send">Send message</button>
+    <p class="note">We use your details only to reply to you. They aren't added to a mailing list, shared or sold. The form is delivered by email through Web3Forms.</p>
+  </form>
+
+  <aside class="side">
+    <div class="box">
+      <h3>What happens next</h3>
+      <ol>
+        <li>Your message goes straight to the developer.</li>
+        <li>You get a personal reply by email.</li>
+        <li>For a demo, we agree a time for a live walkthrough.</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h3>Before you write</h3>
+      <p style="font-size:15.5px">The <a href="faq.html">FAQ</a> covers the common questions, and <a href="faq.html#requirements">Requirements</a> lists what STIG Engine needs to run.</p>
+    </div>
+  </aside>
+</div></section>
+
+<script>
+(function(){
+  // Web3Forms access key. It is public by design (it only lets this form email the owner).
+  // Leave empty until the key exists: the form then says it is launching soon instead of pretending to send.
+  var ACCESS_KEY = '';
+  var f=document.getElementById('cform'), st=document.getElementById('status'), btn=document.getElementById('send');
+  function say(kind,msg){st.className='status show '+kind;st.textContent=msg;}
+  var q=new URLSearchParams(location.search).get('topic'); if(q&&f.topic.querySelector('option[value="'+q+'"]')) f.topic.value=q;
+  if(!ACCESS_KEY){btn.disabled=true;say('info','The contact form is launching soon. Please check back shortly.');return;}
+  var req=[f.name,f.email,f.message];
+  function check(el){var ok=el.value.trim()!==''&&(el.type!=='email'||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));el.setAttribute('aria-invalid',ok?'false':'true');return ok;}
+  req.forEach(function(el){
+    el.addEventListener('blur',function(){if(el.value.trim()!=='')check(el);});
+    el.addEventListener('input',function(){if(el.getAttribute('aria-invalid')==='true')check(el);});
+  });
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var bad=req.filter(function(el){return !check(el);});
+    if(bad.length){bad[0].focus();return;}
+    if(f.botcheck.checked)return;
+    var label=f.topic.options[f.topic.selectedIndex].text;
+    btn.disabled=true;btn.textContent='Sending…';
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:ACCESS_KEY,subject:'STIG Engine website: '+label,from_name:'STIG Engine website',
+        name:f.name.value.trim(),email:f.email.value.trim(),organization:f.organization.value.trim(),fleet_size:f.fleet_size.value,topic:label,message:f.message.value.trim(),botcheck:false})})
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(d&&d.success){f.reset();say('ok','Thanks, your message is on its way. You’ll get a reply by email.');window.scrollTo({top:f.offsetTop-90,behavior:'smooth'});}
+      else{say('bad','Your message didn’t send. Please try again in a minute.');}
+    })
+    .catch(function(){say('bad','Your message didn’t send. Check your connection and try again.');})
+    .then(function(){btn.disabled=false;btn.textContent='Send message';});
+  });
+})();
+</script>
+
+<footer class="ft"><div class="wrap">
+  <div class="top">
+    <div><a class="brand" href="index.html" style="color:#fff"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M60 104 V76 a48 48 0 0 1 96 0 V104" fill="none" stroke="#6CB2FF" stroke-width="20" stroke-linecap="round"/><rect x="22" y="96" width="172" height="134" rx="24" fill="#2F78C8" stroke="#6CB2FF" stroke-width="8"/><circle cx="108" cy="150" r="14" fill="#0F1B2D"/><path d="M100 156 h16 l-3 34 h-10 z" fill="#0F1B2D"/><path d="M184 118 L244 140 V182 C244 210 220 234 184 248 C148 234 124 210 124 182 V140 Z" fill="#198C4E" stroke="#6CB2FF" stroke-width="10" stroke-linejoin="round"/><path d="M160 180 l17 17 l31 -35" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>STIG Engine</a>
+      <p class="about">Security compliance for Windows fleets, in plain language.</p></div>
+    <div><h4>Product</h4><ul><li><a href="index.html">Overview</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="features.html">Features</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>More</h4><ul><li><a href="how-it-works.html#ask">The assistant</a></li><li><a href="features.html">Features</a></li></ul></div>
+  </div>
+  <p class="legal"><span class="by">STIG Engine — developed by Mohan Karki.</span> © 2026. All rights reserved. Not affiliated with, endorsed by, or sponsored by DISA or the U.S. government. “STIG” and “SCAP” refer to publicly available security standards.</p>
+</div></footer>
+
+</body>
+</html>

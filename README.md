@@ -17,7 +17,8 @@ fixes what fails, and produces the evidence — then answers your questions in p
 | [Overview](index.html) | What STIG Engine is, the pipeline, and the assistant. |
 | [How it works](how-it-works.html) | Check → Fix → Verify → Ask, stage by stage. |
 | [Features](features.html) | Parallel scanning, dry runs, audit evidence, exceptions, scheduling, and more. |
-| [FAQ &amp; About](faq.html) | Common questions and background. |
+| [FAQ &amp; About](faq.html) | Common questions, requirements and background. |
+| [Contact](contact.html) | Request a demo or ask a question. |
 
 ## About this repository
 
@@ -30,4 +31,4 @@ Developed by **Mohan Karki**.
 
 STIG Engine is an independent product. It is **not affiliated with, endorsed by, or sponsored by
 DISA or the U.S. government**. "STIG" and "SCAP" refer to publicly available security standards.
-This site is free to read and share for reference and educational use.
+© 2026 Mohan Karki. All rights reserved.
