@@ -78,7 +78,7 @@
 (function(){
   // Web3Forms access key. It is public by design (it only lets this form email the owner).
   // Leave empty until the key exists: the form then says it is launching soon instead of pretending to send.
-  var ACCESS_KEY = '';
+  var ACCESS_KEY = '4007002c-d2fb-4662-a86c-d849d6f7f264';
   var f=document.getElementById('cform'), st=document.getElementById('status'), btn=document.getElementById('send');
   function say(kind,msg){st.className='status show '+kind;st.textContent=msg;}
   var q=new URLSearchParams(location.search).get('topic'); if(q&&f.topic.querySelector('option[value="'+q+'"]')) f.topic.value=q;
