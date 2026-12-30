@@ -24,6 +24,7 @@ fixes what fails, and produces the evidence. Then it answers your questions in p
 
 It holds the public website only, served with GitHub Pages. The source code of the application is not here.
 Machine names and results in the examples are made up.
+What changed and when, and the look to keep: [CHANGELOG.md](CHANGELOG.md).
 
 Fonts: Space Grotesk and Inter, SIL Open Font License 1.1 (in `fonts`).
 
