@@ -31,9 +31,10 @@ img,svg{display:block}
 /* ---------- nav ---------- */
 .nav{position:sticky;top:0;z-index:50;background:rgba(245,248,252,.86);backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--line)}
 .nav .row{display:flex;align-items:center;gap:28px;height:66px}
-.brand{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:600;font-size:18px;color:var(--head);letter-spacing:-.01em}
+/* name and logo: the same sizes as on the Patch Engine site (Sam, 2026-12-30): 30px and 38px, phones 24px and 32px, footer 20px and 26px */
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:30px;line-height:1.276;color:var(--head);letter-spacing:-.02em;white-space:nowrap}
 .brand:hover{color:var(--head)}
-.brand svg{width:30px;height:30px}
+.brand svg{width:38px;height:38px;flex:none}
 .nav nav{display:flex;gap:26px;margin-left:auto}
 .nav nav a{color:var(--body);font-size:15px;font-weight:500;padding:6px 0;position:relative}
 .nav nav a:hover{color:var(--head)}
@@ -200,7 +201,7 @@ footer.ft{background:var(--ink);color:#a9bccf;padding:34px 0 20px;margin-top:10p
 .ft .in>*{min-width:0}
 .ft ul{list-style:none}
 .ft .brand{color:#fff;font-size:20px;font-weight:700}
-.ft .brand svg{width:28px;height:28px}
+.ft .brand svg{width:26px;height:26px}
 .slog b{font-weight:600}
 .ft .slog{font-family:var(--display);font-size:14px;margin-top:10px}
 .ft .ab{font-size:13px;line-height:1.55;margin-top:8px}
@@ -230,6 +231,7 @@ footer.ft{background:var(--ink);color:#a9bccf;padding:34px 0 20px;margin-top:10p
 .skip{position:absolute;left:12px;top:-60px;z-index:60;background:#fff;color:var(--brand-600);font-weight:600;padding:10px 16px;border-radius:0 0 9px 9px}
 .skip:focus{top:0}
 
+@media(max-width:760px){.nav .brand{font-size:24px}.nav .brand svg{width:32px;height:32px}}
 /* phone-only Contact link (desktop uses the Request a demo button) */
 .nav .nav-contact{display:none}
 
@@ -273,24 +275,29 @@ footer.ft{background:var(--ink);color:#a9bccf;padding:34px 0 20px;margin-top:10p
   .fgrid{grid-template-columns:1fr 1fr}
   .ft .in{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:620px){
-  body{font-size:16px}
+/* tablets and phones: the menu button (beside the 30px name the full menu needs more than 860px) */
+@media(max-width:860px){
   .nav nav{display:none}.nav nav.open{display:flex;position:absolute;top:66px;left:0;right:0;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--line);padding:14px 24px;gap:14px;margin:0}
   .menu-btn{display:inline-flex;margin-left:auto;background:none;border:1px solid var(--line);border-radius:9px;padding:8px 10px;cursor:pointer}
   .nav .cta{display:none}
+  .nav nav.open .nav-contact{display:block}
+}
+@media(max-width:620px){
+  body{font-size:16px}
   .fgrid{grid-template-columns:1fr}.stats .in{grid-template-columns:1fr 1fr}
   .pipe{grid-template-columns:1fr}
   .hero .intro{display:flex;flex-direction:column;align-items:flex-start}
   .hero .slog{order:-1;margin:0 0 18px;font-size:23px;word-spacing:6px}
-  .nav nav.open .nav-contact{display:block}
   .form .two{grid-template-columns:1fr}
   .band{padding:34px 26px}.band .acts .btn{flex:1}
   section{padding:60px 0}
-  .panel td{padding:9px 12px}.panel td.id{width:84px}.panel td.ti{white-space:normal;max-width:none;line-height:1.35}
+  .panel td{padding:9px 12px}.panel td.id{width:84px}.panel td.ti{white-space:normal;max-width:none;line-height:1.35;overflow-wrap:anywhere}
+  .split>*,.hero .grid>*{min-width:0}
   .ft .in{grid-template-columns:minmax(0,1fr)}.ft .f2{order:-1}
   .ft nav a,.ft .f3 li a:first-child,.ft .dl{display:inline-flex;align-items:center;min-height:40px}
   .ft #motion{min-height:44px}.ft .legal{margin-top:-8px}
 }
+@media(max-width:345px){.stat .n{font-size:32px}.panel td{padding:9px 8px}.panel td.id{width:72px}}
 /* The picture moves on every computer, also where Windows has its animation effects off. "Pause motion" in the footer stops it and is remembered. */
 .still *{animation:none!important;transition:none!important}.still{scroll-behavior:auto}
 .still .banner-art .m{color:#3fbf7f!important}.still .banner-art .beam{display:none}

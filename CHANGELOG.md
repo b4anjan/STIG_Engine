@@ -6,6 +6,8 @@ Read this before changing the site. Newest first. Every change of the look gets 
 
 | Part | Setting |
 | --- | --- |
+| Name and logo at the top | same sizes as the Patch Engine site: name 30px bold, logo 38px; phones 24px and 32px |
+| Name and logo in the footer | name 20px bold, logo 26px |
 | Heading font | Space Grotesk |
 | Text font | Inter, 17px on computers, 16px on phones |
 | Big numbers (100s, 1, week to afternoon, audit-ready) | Space Grotesk 38px, small words beside them 20px |
@@ -15,6 +17,12 @@ Read this before changing the site. Newest first. Every change of the look gets 
 | Videos | the short on top (328px wide), the wide one below it (880px wide) |
 | Phone | slogan at the top of the page, the computers picture inside "What it is" |
 | Footer | same as the Patch Engine site |
+
+## 2026-12-30, 18:17: name and logo like Patch Engine
+
+- Name at the top 30px bold (was 18px), logo 38px (was 30px); on phones 24px and 32px; footer logo 26px (was 28px). Mohan asked for the same sizes as the Patch Engine site.
+- The menu button shows up to 860px wide (was 620px): beside the bigger name the full menu did not fit on tablets.
+- Small phones (360px and less): no sideways scrolling any more.
 
 ## 2026-12-30, evening: the earlier look put back
 
