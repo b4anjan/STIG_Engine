@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How STIG Engine works — Check, Fix, Verify, Ask</title>
+<title>How STIG Engine works: Check, Fix, Verify, Ask</title>
 <meta name="description" content="How a STIG Engine run goes from a list of machines to signed-off evidence: check against the benchmark, fix what fails, verify and report, and ask in plain words.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -11,26 +11,30 @@
 <meta name="theme-color" content="#0d1a2b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STIG Engine">
-<meta property="og:title" content="How STIG Engine works — Check, Fix, Verify, Ask">
+<meta property="og:title" content="How STIG Engine works: Check, Fix, Verify, Ask">
 <meta property="og:description" content="How a STIG Engine run goes from a list of machines to signed-off evidence: check against the benchmark, fix what fails, verify and report, and ask in plain words.">
 <meta property="og:url" content="https://b4anjan.github.io/STIG_Engine/how-it-works.html">
 <meta property="og:image" content="https://b4anjan.github.io/STIG_Engine/og-image.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="628">
-<meta property="og:image:alt" content="STIG Engine — Check. Fix. Verify. Ask.">
+<meta property="og:image:alt" content="STIG Engine. Check. Fix. Verify. Ask.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://b4anjan.github.io/STIG_Engine/how-it-works.html">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the text</a>
 
 <header class="nav"><div class="wrap row">
   <a class="brand" href="index.html"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M60 104 V76 a48 48 0 0 1 96 0 V104" fill="none" stroke="#6CB2FF" stroke-width="20" stroke-linecap="round"/><rect x="22" y="96" width="172" height="134" rx="24" fill="#2F78C8" stroke="#6CB2FF" stroke-width="8"/><circle cx="108" cy="150" r="14" fill="#0F1B2D"/><path d="M100 156 h16 l-3 34 h-10 z" fill="#0F1B2D"/><path d="M184 118 L244 140 V182 C244 210 220 234 184 248 C148 234 124 210 124 182 V140 Z" fill="#198C4E" stroke="#6CB2FF" stroke-width="10" stroke-linejoin="round"/><path d="M160 180 l17 17 l31 -35" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>STIG Engine</a>
-  <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('m').classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101e30" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  <nav id="m"><a href="index.html">Overview</a><a class="active" href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="faq.html">FAQ</a><a class="nav-contact" href="contact.html">Contact</a></nav>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-controls="m" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101e30" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <nav id="m" aria-label="Main"><a href="index.html">Overview</a><a class="active" aria-current="page" href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="faq.html">Questions</a><a class="nav-contact" href="contact.html">Contact</a></nav>
   <a class="btn primary cta" href="contact.html">Request a demo</a>
 </div></header>
+<main id="main">
 
 <div class="phead"><div class="wrap in">
   <div class="kicker">How it works</div>
@@ -43,21 +47,21 @@
   <div class="copy">
     <div class="kicker" style="color:var(--brand);font-weight:600;font-size:14px">01 · Check</div>
     <h2>Read the benchmark, scan the fleet</h2>
-    <p>Drop in the official benchmark and point STIG Engine at your machines — one box, a list, or an organizational unit. It scans every rule against the real state of each system at the same time, over the network, and shows you where each one stands.</p>
+    <p>Drop in the official benchmark and point STIG Engine at your machines: one computer, a list, or an organizational unit. It scans every rule against the real state of each system at the same time, over the network, and shows you where each one stands.</p>
     <ul class="ticks">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Classifies each rule so automatic and manual checks are clear</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Reads the actual registry, policy and configuration — not a cached guess</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Reads the actual registry, policy and configuration, not a cached guess</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Handles a whole fleet in parallel, with no agent installed on each host</li>
     </ul>
   </div>
   <div class="vis"><div class="panel">
-    <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">Scan — 2 hosts · 847 rules</span></div>
+    <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">Scan · 2 machines · Windows 11</span></div>
     <table>
       <tr><td class="id">V-253260</td><td class="ti">BitLocker PIN for pre-boot auth</td><td><span class="st pass">PASS</span></td></tr>
-      <tr><td class="id">V-253442</td><td class="ti">TLS 1.0 must be disabled</td><td><span class="st need">NEEDS FIX</span></td></tr>
-      <tr><td class="id">V-253510</td><td class="ti">Manual review — screen lock policy</td><td><span class="st exc">MANUAL</span></td></tr>
+      <tr><td class="id">V-253444</td><td class="ti">Lock after 15 minutes without use</td><td><span class="st need">NEEDS FIX</span></td></tr>
+      <tr><td class="id">V-253264</td><td class="ti">Approved antivirus in use</td><td><span class="st exc">MANUAL</span></td></tr>
     </table>
-    <div class="foot"><span><b>847</b> checked</span><span><b>31</b> need fix</span><span><b>9</b> manual</span></div>
+    <div class="foot"><span><b>438</b> checked</span><span><b>30</b> need a fix</span><span><b>84</b> manual</span></div>
   </div></div>
 </div></section>
 
@@ -65,22 +69,22 @@
 <section id="fix" style="padding-top:0"><div class="wrap split rev">
   <div class="copy">
     <div class="kicker" style="color:var(--amber);font-weight:600;font-size:14px">02 · Fix</div>
-    <h2>Apply the fix — after you see it</h2>
+    <h2>Apply the fix, after you see it</h2>
     <p>A dry run writes nothing and reports exactly what it would change, down to the registry key or policy value. When you're satisfied, the live run applies the correct setting to the rules that failed, in parallel across the fleet.</p>
     <ul class="ticks">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Dry run shows every change before anything is written</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Documented exceptions are skipped — never changed</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Every change is recorded, host by host</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Documented exceptions are skipped, never changed</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>The old value is recorded before every change, so a change can be undone</li>
     </ul>
   </div>
   <div class="vis"><div class="panel">
-    <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">Dry run — preview</span></div>
+    <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">Dry run · preview</span></div>
     <table>
-      <tr><td class="id">V-253442</td><td class="ti">Set TLS 1.0 Client · Enabled → 0</td><td><span class="st fix">WILL FIX</span></td></tr>
-      <tr><td class="id">V-253355</td><td class="ti">Enable PowerShell script-block logging</td><td><span class="st fix">WILL FIX</span></td></tr>
-      <tr><td class="id">V-253301</td><td class="ti">Max password age — covered by exception</td><td><span class="st exc">SKIP</span></td></tr>
+      <tr><td class="id">V-253444</td><td class="ti">Set InactivityTimeoutSecs to 900</td><td><span class="st fix">WILL FIX</span></td></tr>
+      <tr><td class="id">V-253414</td><td class="ti">Turn on PowerShell script block logging</td><td><span class="st fix">WILL FIX</span></td></tr>
+      <tr><td class="id">V-253301</td><td class="ti">Maximum password age, covered by an exception</td><td><span class="st exc">SKIP</span></td></tr>
     </table>
-    <div class="foot"><span><b>Preview only</b></span><span>31 to fix</span><span>5 skipped</span></div>
+    <div class="foot"><span><b>Preview only</b></span><span>30 to fix</span><span>5 skipped</span></div>
   </div></div>
 </div></section>
 
@@ -89,21 +93,21 @@
   <div class="copy">
     <div class="kicker" style="color:var(--green);font-weight:600;font-size:14px">03 · Verify</div>
     <h2>Re-check, then produce the proof</h2>
-    <p>After fixing, STIG Engine checks again so the result reflects reality, then writes the evidence: per-host STIG Viewer checklists (.ckl and .cklb) and CSV reports, saved and organized so you can compare over time or hand them to an auditor.</p>
+    <p>After fixing, STIG Engine checks again so the result reflects reality, then writes the evidence: STIG Viewer checklists (.ckl and .cklb) for each machine, and reports in Excel, PDF and CSV, saved and organized so you can compare over time or hand them to an auditor.</p>
     <ul class="ticks">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Re-scan confirms each fix actually took</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Exports STIG Viewer checklists (.ckl / .cklb) and CSV</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>STIG Viewer checklists, Excel, PDF and CSV</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Results saved per host and per month for history</li>
     </ul>
   </div>
   <div class="vis"><div class="panel">
-    <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">After fix — verified</span></div>
+    <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">After the fix · checked again</span></div>
     <table>
-      <tr><td class="id">V-253442</td><td class="ti">TLS 1.0 disabled</td><td><span class="st pass">PASS</span></td></tr>
-      <tr><td class="id">V-253355</td><td class="ti">Script-block logging on</td><td><span class="st pass">PASS</span></td></tr>
+      <tr><td class="id">V-253444</td><td class="ti">Locks after 15 minutes</td><td><span class="st pass">PASS</span></td></tr>
+      <tr><td class="id">V-253414</td><td class="ti">Script block logging on</td><td><span class="st pass">PASS</span></td></tr>
       <tr><td class="id">V-253301</td><td class="ti">Max password age</td><td><span class="st exc">EXCEPTION</span></td></tr>
     </table>
-    <div class="foot"><span><b>96%</b> compliant</span><span><b>Report</b> saved</span><span><b>Checklist</b> exported</span></div>
+    <div class="foot"><span><b>98%</b> compliant</span><span><b>Report</b> saved</span><span><b>Checklist</b> exported</span></div>
   </div></div>
 </div></section>
 
@@ -112,7 +116,7 @@
   <div class="copy">
     <div class="kicker" style="color:var(--violet);font-weight:600;font-size:14px">04 · Ask</div>
     <h2>Ask about any of it, in plain words</h2>
-    <p>The assistant reads what the run actually found and answers questions the way you'd ask a colleague. No syntax to remember — you describe what you want, and it explains, suggests, or runs the read-only check for you.</p>
+    <p>The assistant reads what the run actually found and answers questions the way you'd ask a colleague. There is no syntax to remember. You describe what you want, and it explains, suggests, or runs the read-only check for you.</p>
     <ul class="ticks">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Grounded in this fleet's results, not a generic manual</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Explains failures, GPO conflicts and raw errors</li>
@@ -123,26 +127,26 @@
     <div class="top"><span class="d"></span>Ask your fleet</div>
     <div class="body">
       <div class="bub u">Which hosts still aren't compliant, and why?</div>
-      <div class="bub b"><span class="tag">Summary</span>Two of 40 hosts are below target. <b>WEB-07</b> has 3 TLS rules pending a reboot; <b>KIOSK-04</b> has one rule held by a documented exception. Everything else is at 100%.</div>
-      <div class="bub u">Explain the TLS ones in simple terms.</div>
-      <div class="bub b">Older encryption (TLS 1.0 and 1.1) is still switched on in the registry. The benchmark wants only modern versions. The fix turns the old ones off; the change needs a reboot to fully apply.</div>
+      <div class="bub b"><span class="tag">Summary</span>Two of 40 hosts are below target. <b>DESK-07</b> has no lock time set (V-253444). On <b>KIOSK-04</b> a Group Policy sets the maximum password age to 90 days. Everything else is at 100%.</div>
+      <div class="bub u">Explain the DESK-07 one in simple terms.</div>
+      <div class="bub b">If someone walks away from that computer, it stays open. The benchmark wants it to lock by itself after 15 minutes or less. The fix sets that time. Do a dry run first to see the exact setting.</div>
     </div>
   </div></div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap"><div class="band">
-  <div class="t"><h2>That's the whole loop</h2><p>Check, fix, verify — with an assistant that speaks plainly at every step.</p></div>
-  <div class="acts"><a class="btn light" href="features.html">Explore features</a><a class="btn onink" href="faq.html">Read the FAQ</a></div>
+  <div class="t"><h2>That's the whole loop</h2><p>Check, fix and verify, with an assistant that speaks plainly at every step.</p></div>
+  <div class="acts"><a class="btn light" href="features.html">Explore features</a><a class="btn onink" href="faq.html">Read the questions</a></div>
 </div></div></section>
+</main>
 
-<footer class="ft"><div class="wrap">
-  <div class="top">
-    <div><a class="brand" href="index.html" style="color:#fff"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M60 104 V76 a48 48 0 0 1 96 0 V104" fill="none" stroke="#6CB2FF" stroke-width="20" stroke-linecap="round"/><rect x="22" y="96" width="172" height="134" rx="24" fill="#2F78C8" stroke="#6CB2FF" stroke-width="8"/><circle cx="108" cy="150" r="14" fill="#0F1B2D"/><path d="M100 156 h16 l-3 34 h-10 z" fill="#0F1B2D"/><path d="M184 118 L244 140 V182 C244 210 220 234 184 248 C148 234 124 210 124 182 V140 Z" fill="#198C4E" stroke="#6CB2FF" stroke-width="10" stroke-linejoin="round"/><path d="M160 180 l17 17 l31 -35" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>STIG Engine</a>
-      <p class="about">Security compliance for Windows fleets, in plain language.</p></div>
-    <div><h4>Product</h4><ul><li><a href="index.html">Overview</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="features.html">Features</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-    <div><h4>Stages</h4><ul><li><a href="#check">Check</a></li><li><a href="#fix">Fix</a></li><li><a href="#verify">Verify</a></li><li><a href="#ask">Ask</a></li></ul></div>
-  </div>
-  <p class="legal"><span class="by">STIG Engine — developed by Mohan Karki.</span> © 2026. All rights reserved. Not affiliated with, endorsed by, or sponsored by DISA or the U.S. government. “STIG” and “SCAP” refer to publicly available security standards.</p>
+<footer class="ft"><div class="wrap in">
+<div class="f1"><a class="brand" href="index.html"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M60 104 V76 a48 48 0 0 1 96 0 V104" fill="none" stroke="#6CB2FF" stroke-width="20" stroke-linecap="round"/><rect x="22" y="96" width="172" height="134" rx="24" fill="#2F78C8" stroke="#6CB2FF" stroke-width="8"/><circle cx="108" cy="150" r="14" fill="#0F1B2D"/><path d="M100 156 h16 l-3 34 h-10 z" fill="#0F1B2D"/><path d="M184 118 L244 140 V182 C244 210 220 234 184 248 C148 234 124 210 124 182 V140 Z" fill="#198C4E" stroke="#6CB2FF" stroke-width="10" stroke-linejoin="round"/><path d="M160 180 l17 17 l31 -35" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>STIG Engine</a><p class="slog"><b class="hs1">Check.</b> <b class="hs2">Fix.</b> <b class="hs3">Verify.</b> <b class="hs4">Ask.</b></p><p class="ab">Security compliance for Windows fleets, in plain language. Runs on Windows PowerShell 5.1, with no agent on the machines it checks.</p></div>
+<div class="f2"><p class="by">Developed by</p><p class="who">Mohan Karki</p><p class="gh"><a href="https://github.com/b4anjan" target="_blank" rel="noopener noreferrer">Visit my personal GitHub</a><a class="dl" href="https://safe.menlosecurity.com/https://github.com/b4anjan" target="_blank" rel="noopener noreferrer" aria-label="Visit my personal GitHub, Gov link">Gov</a></p><p class="gu">GitHub: b4anjan</p></div>
+<div class="f3"><h2>My projects</h2><ul><li class="c1"><a href="https://b4anjan.github.io/Patch-Engine/" target="_blank" rel="noopener noreferrer">Patch Engine</a><a class="dl" href="https://safe.menlosecurity.com/https://b4anjan.github.io/Patch-Engine/" target="_blank" rel="noopener noreferrer" aria-label="Patch Engine, Gov link">Gov</a><span>Checks, updates and repairs Windows computers</span></li><li class="c2"><a href="https://b4anjan.github.io/STIG_Engine/" target="_blank" rel="noopener noreferrer">STIG Engine</a><a class="dl" href="https://safe.menlosecurity.com/https://b4anjan.github.io/STIG_Engine/" target="_blank" rel="noopener noreferrer" aria-label="STIG Engine, Gov link">Gov</a><span>Checks and fixes security settings</span></li><li class="c3"><a href="https://photosharenow.com/" target="_blank" rel="noopener noreferrer">PhotoShareNow</a><a class="dl" href="https://safe.menlosecurity.com/https://photosharenow.com/" target="_blank" rel="noopener noreferrer" aria-label="PhotoShareNow, Gov link">Gov</a><span>Shares photos with the people you choose</span></li><li class="c4"><a href="https://b4anjan.github.io/Sano_Sathi/" target="_blank" rel="noopener noreferrer">Sano Sathi</a><a class="dl" href="https://safe.menlosecurity.com/https://b4anjan.github.io/Sano_Sathi/" target="_blank" rel="noopener noreferrer" aria-label="Sano Sathi, Gov link">Gov</a><span>Learning in Nepali and English, for children</span></li></ul></div>
+<div class="f4"><h2>On this site</h2><nav aria-label="All pages"><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="faq.html">Questions</a><a href="index.html#watch">Watch the demo</a><a href="faq.html#requirements">Requirements</a><a href="contact.html">Contact</a></nav></div>
+<div class="f5"><p>Copyright 2026 Mohan Karki. All rights reserved.</p><p>Machine names and results in the examples are made up.</p></div>
+<p class="legal">STIG Engine is an independent product. It is not affiliated with, endorsed by, or sponsored by DISA or the U.S. government. “STIG” and “SCAP” refer to publicly available security standards.</p>
 </div></footer>
 
 </body>

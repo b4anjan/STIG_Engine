@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Features — STIG Engine</title>
+<title>Features | STIG Engine</title>
 <meta name="description" content="What STIG Engine does: parallel scanning over the network, dry runs, audit evidence, documented exceptions, scheduled runs, GPO conflict detection, a benchmark library, and a plain-language assistant.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -11,59 +11,66 @@
 <meta name="theme-color" content="#0d1a2b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STIG Engine">
-<meta property="og:title" content="Features — STIG Engine">
+<meta property="og:title" content="Features | STIG Engine">
 <meta property="og:description" content="What STIG Engine does: parallel scanning over the network, dry runs, audit evidence, documented exceptions, scheduled runs, GPO conflict detection, a benchmark library, and a plain-language assistant.">
 <meta property="og:url" content="https://b4anjan.github.io/STIG_Engine/features.html">
 <meta property="og:image" content="https://b4anjan.github.io/STIG_Engine/og-image.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="628">
-<meta property="og:image:alt" content="STIG Engine — Check. Fix. Verify. Ask.">
+<meta property="og:image:alt" content="STIG Engine. Check. Fix. Verify. Ask.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://b4anjan.github.io/STIG_Engine/features.html">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the text</a>
 
 <header class="nav"><div class="wrap row">
   <a class="brand" href="index.html"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M60 104 V76 a48 48 0 0 1 96 0 V104" fill="none" stroke="#6CB2FF" stroke-width="20" stroke-linecap="round"/><rect x="22" y="96" width="172" height="134" rx="24" fill="#2F78C8" stroke="#6CB2FF" stroke-width="8"/><circle cx="108" cy="150" r="14" fill="#0F1B2D"/><path d="M100 156 h16 l-3 34 h-10 z" fill="#0F1B2D"/><path d="M184 118 L244 140 V182 C244 210 220 234 184 248 C148 234 124 210 124 182 V140 Z" fill="#198C4E" stroke="#6CB2FF" stroke-width="10" stroke-linejoin="round"/><path d="M160 180 l17 17 l31 -35" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>STIG Engine</a>
-  <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('m').classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101e30" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  <nav id="m"><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a class="active" href="features.html">Features</a><a href="faq.html">FAQ</a><a class="nav-contact" href="contact.html">Contact</a></nav>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-controls="m" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101e30" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <nav id="m" aria-label="Main"><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a class="active" aria-current="page" href="features.html">Features</a><a href="faq.html">Questions</a><a class="nav-contact" href="contact.html">Contact</a></nav>
   <a class="btn primary cta" href="contact.html">Request a demo</a>
 </div></header>
+<main id="main">
 
 <div class="phead"><div class="wrap in">
   <div class="kicker">Features</div>
   <h1>Everything a compliance run needs</h1>
-  <p>STIG Engine is built for real fleets — not a single demo machine. Here's what you get.</p>
+  <p>STIG Engine is built for real fleets, not a single demo machine. Here's what you get.</p>
 </div></div>
 
 <section><div class="wrap">
   <div class="fgrid">
     <div class="fcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></div><h3>Parallel over the network</h3><p>Checks and fixes many machines at once over WinRM, Windows' own remote management, with no agent to install on each host.</p></div>
     <div class="fcard a"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div><h3>Dry run first</h3><p>Preview every change down to the registry key or policy value before anything is written. Approve, then apply.</p></div>
-    <div class="fcard g"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></div><h3>Audit-ready evidence</h3><p>Per-host STIG Viewer checklists (.ckl and .cklb) and CSV reports, saved and organized by host and month.</p></div>
+    <div class="fcard g"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></div><h3>Audit-ready evidence</h3><p>STIG Viewer checklists (.ckl and .cklb) for each machine, and reports in Excel, PDF and CSV.</p></div>
     <div class="fcard v"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a2 2 0 0 1 2-2h8l6 6v2"/><path d="M14 2v6h6M4 15h10m-10 4h7"/></svg></div><h3>Documented exceptions</h3><p>Approve a rule for named machines or an OU, with a justification, an approver and an expiry. It's checked but never changed until it expires.</p></div>
     <div class="fcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Scheduled runs</h3><p>Keep machines compliant on a cadence. Results roll up over time so drift is easy to spot.</p></div>
     <div class="fcard g"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/></svg></div><h3>GPO conflict detection</h3><p>Flags where a Group Policy overrides the benchmark, so a local fix that wouldn't survive a refresh isn't a mystery.</p></div>
     <div class="fcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2M8 3v4M4 11h16M4 7h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></div><h3>Benchmark library</h3><p>Drop in official benchmark packages; STIG Engine tracks revisions and matches results across them even as rule titles change.</p></div>
     <div class="fcard a"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 14l3-4 3 3 5-7"/></svg></div><h3>Fleet dashboard</h3><p>See compliance across every machine at a glance, with the rules and hosts that need attention surfaced first.</p></div>
     <div class="fcard v"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Plain-language assistant</h3><p>Ask why a rule failed, what an error means, or how to fix it. It answers from this fleet's results and can run read-only checks.</p></div>
+    <div class="fcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M3.5 13a9 9 0 1 0 2.6-7L3 9"/></svg></div><h3>Undo</h3><p>The old value is recorded before each change. If a rule breaks something, preview the undo, then put the old value back.</p></div>
+    <div class="fcard g"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 21h16"/></svg></div><h3>Reads SCAP scan results</h3><p>Already scan with a SCAP tool? Load its result files, and each machine gets the fixes its own scan asks for.</p></div>
+    <div class="fcard a"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a15 15 0 0 1 5-3M22 8.5a15 15 0 0 0-9-4M5 12.5a10 10 0 0 1 4-2.300M12 20h.01M3 3l18 18"/></svg></div><h3>Works without the internet</h3><p>Benchmarks are files you load. Checks, fixes, reports and the built-in answers need no connection to the outside.</p></div>
   </div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
   <div class="sec-head"><div class="kicker">Under the hood</div><h2>Built on standard Windows plumbing</h2>
-  <p>No bespoke agents, no exotic dependencies — STIG Engine runs on the tools Windows administrators already trust.</p></div>
+  <p>No bespoke agents, no exotic dependencies. STIG Engine runs on the tools Windows administrators already trust.</p></div>
   <div class="split" style="margin-top:40px">
     <ul class="ticks" style="margin-top:0">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>PowerShell and WinRM — the native remote-management stack</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>PowerShell and WinRM, the remote management built into Windows</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A parallel runspace pool, so a large fleet finishes quickly</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Reads the publicly available benchmarks directly</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A desktop interface designed for everyday admin work</li>
     </ul>
     <div class="vis"><div class="panel">
-      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">Fleet — compliance</span></div>
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">Fleet · compliance</span></div>
       <table>
         <tr><td class="id">Finance</td><td class="ti">24 hosts</td><td><span class="st pass">98%</span></td></tr>
         <tr><td class="id">Kiosks</td><td class="ti">12 hosts</td><td><span class="st fix">91%</span></td></tr>
@@ -78,15 +85,15 @@
   <div class="t"><h2>See it run end to end</h2><p>Follow a full cycle, from scan to signed-off evidence.</p></div>
   <div class="acts"><a class="btn light" href="how-it-works.html">How it works</a><a class="btn onink" href="index.html">Back to overview</a></div>
 </div></div></section>
+</main>
 
-<footer class="ft"><div class="wrap">
-  <div class="top">
-    <div><a class="brand" href="index.html" style="color:#fff"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M60 104 V76 a48 48 0 0 1 96 0 V104" fill="none" stroke="#6CB2FF" stroke-width="20" stroke-linecap="round"/><rect x="22" y="96" width="172" height="134" rx="24" fill="#2F78C8" stroke="#6CB2FF" stroke-width="8"/><circle cx="108" cy="150" r="14" fill="#0F1B2D"/><path d="M100 156 h16 l-3 34 h-10 z" fill="#0F1B2D"/><path d="M184 118 L244 140 V182 C244 210 220 234 184 248 C148 234 124 210 124 182 V140 Z" fill="#198C4E" stroke="#6CB2FF" stroke-width="10" stroke-linejoin="round"/><path d="M160 180 l17 17 l31 -35" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>STIG Engine</a>
-      <p class="about">Security compliance for Windows fleets, in plain language.</p></div>
-    <div><h4>Product</h4><ul><li><a href="index.html">Overview</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="features.html">Features</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-    <div><h4>More</h4><ul><li><a href="how-it-works.html#ask">The assistant</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
-  </div>
-  <p class="legal"><span class="by">STIG Engine — developed by Mohan Karki.</span> © 2026. All rights reserved. Not affiliated with, endorsed by, or sponsored by DISA or the U.S. government. “STIG” and “SCAP” refer to publicly available security standards.</p>
+<footer class="ft"><div class="wrap in">
+<div class="f1"><a class="brand" href="index.html"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M60 104 V76 a48 48 0 0 1 96 0 V104" fill="none" stroke="#6CB2FF" stroke-width="20" stroke-linecap="round"/><rect x="22" y="96" width="172" height="134" rx="24" fill="#2F78C8" stroke="#6CB2FF" stroke-width="8"/><circle cx="108" cy="150" r="14" fill="#0F1B2D"/><path d="M100 156 h16 l-3 34 h-10 z" fill="#0F1B2D"/><path d="M184 118 L244 140 V182 C244 210 220 234 184 248 C148 234 124 210 124 182 V140 Z" fill="#198C4E" stroke="#6CB2FF" stroke-width="10" stroke-linejoin="round"/><path d="M160 180 l17 17 l31 -35" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>STIG Engine</a><p class="slog"><b class="hs1">Check.</b> <b class="hs2">Fix.</b> <b class="hs3">Verify.</b> <b class="hs4">Ask.</b></p><p class="ab">Security compliance for Windows fleets, in plain language. Runs on Windows PowerShell 5.1, with no agent on the machines it checks.</p></div>
+<div class="f2"><p class="by">Developed by</p><p class="who">Mohan Karki</p><p class="gh"><a href="https://github.com/b4anjan" target="_blank" rel="noopener noreferrer">Visit my personal GitHub</a><a class="dl" href="https://safe.menlosecurity.com/https://github.com/b4anjan" target="_blank" rel="noopener noreferrer" aria-label="Visit my personal GitHub, Gov link">Gov</a></p><p class="gu">GitHub: b4anjan</p></div>
+<div class="f3"><h2>My projects</h2><ul><li class="c1"><a href="https://b4anjan.github.io/Patch-Engine/" target="_blank" rel="noopener noreferrer">Patch Engine</a><a class="dl" href="https://safe.menlosecurity.com/https://b4anjan.github.io/Patch-Engine/" target="_blank" rel="noopener noreferrer" aria-label="Patch Engine, Gov link">Gov</a><span>Checks, updates and repairs Windows computers</span></li><li class="c2"><a href="https://b4anjan.github.io/STIG_Engine/" target="_blank" rel="noopener noreferrer">STIG Engine</a><a class="dl" href="https://safe.menlosecurity.com/https://b4anjan.github.io/STIG_Engine/" target="_blank" rel="noopener noreferrer" aria-label="STIG Engine, Gov link">Gov</a><span>Checks and fixes security settings</span></li><li class="c3"><a href="https://photosharenow.com/" target="_blank" rel="noopener noreferrer">PhotoShareNow</a><a class="dl" href="https://safe.menlosecurity.com/https://photosharenow.com/" target="_blank" rel="noopener noreferrer" aria-label="PhotoShareNow, Gov link">Gov</a><span>Shares photos with the people you choose</span></li><li class="c4"><a href="https://b4anjan.github.io/Sano_Sathi/" target="_blank" rel="noopener noreferrer">Sano Sathi</a><a class="dl" href="https://safe.menlosecurity.com/https://b4anjan.github.io/Sano_Sathi/" target="_blank" rel="noopener noreferrer" aria-label="Sano Sathi, Gov link">Gov</a><span>Learning in Nepali and English, for children</span></li></ul></div>
+<div class="f4"><h2>On this site</h2><nav aria-label="All pages"><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="faq.html">Questions</a><a href="index.html#watch">Watch the demo</a><a href="faq.html#requirements">Requirements</a><a href="contact.html">Contact</a></nav></div>
+<div class="f5"><p>Copyright 2026 Mohan Karki. All rights reserved.</p><p>Machine names and results in the examples are made up.</p></div>
+<p class="legal">STIG Engine is an independent product. It is not affiliated with, endorsed by, or sponsored by DISA or the U.S. government. “STIG” and “SCAP” refer to publicly available security standards.</p>
 </div></footer>
 
 </body>

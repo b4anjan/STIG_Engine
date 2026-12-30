@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STIG Engine — Windows security compliance, automated</title>
+<title>STIG Engine: Windows security compliance, automated</title>
 <meta name="description" content="STIG Engine hardens a whole fleet of Windows machines against the official security benchmarks, fixes what fails, proves it, and answers your questions in plain words.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -11,19 +11,23 @@
 <meta name="theme-color" content="#0d1a2b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STIG Engine">
-<meta property="og:title" content="STIG Engine — Windows security compliance, automated">
+<meta property="og:title" content="STIG Engine: Windows security compliance, automated">
 <meta property="og:description" content="STIG Engine hardens a whole fleet of Windows machines against the official security benchmarks, fixes what fails, proves it, and answers your questions in plain words.">
 <meta property="og:url" content="https://b4anjan.github.io/STIG_Engine/">
 <meta property="og:image" content="https://b4anjan.github.io/STIG_Engine/og-image.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="628">
-<meta property="og:image:alt" content="STIG Engine — Check. Fix. Verify. Ask.">
+<meta property="og:image:alt" content="STIG Engine. Check. Fix. Verify. Ask.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://b4anjan.github.io/STIG_Engine/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "STIG Engine", "applicationCategory": "SecurityApplication", "operatingSystem": "Windows", "url": "https://b4anjan.github.io/STIG_Engine/", "image": "https://b4anjan.github.io/STIG_Engine/og-image.jpg", "description": "Checks a whole fleet of Windows machines against the official security benchmarks, fixes what fails, and produces the evidence.", "author": {"@type": "Person", "name": "Mohan Karki", "url": "https://github.com/b4anjan"}}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the text</a>
 
 <!-- NAV -->
 <header class="nav"><div class="wrap row">
@@ -31,17 +35,18 @@
     <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M60 104 V76 a48 48 0 0 1 96 0 V104" fill="none" stroke="#6CB2FF" stroke-width="20" stroke-linecap="round"/><rect x="22" y="96" width="172" height="134" rx="24" fill="#2F78C8" stroke="#6CB2FF" stroke-width="8"/><circle cx="108" cy="150" r="14" fill="#0F1B2D"/><path d="M100 156 h16 l-3 34 h-10 z" fill="#0F1B2D"/><path d="M184 118 L244 140 V182 C244 210 220 234 184 248 C148 234 124 210 124 182 V140 Z" fill="#198C4E" stroke="#6CB2FF" stroke-width="10" stroke-linejoin="round"/><path d="M160 180 l17 17 l31 -35" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
     STIG Engine
   </a>
-  <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('m').classList.toggle('open')">
+  <button class="menu-btn" type="button" aria-label="Menu" aria-controls="m" aria-expanded="false">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101e30" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
   </button>
-  <nav id="m">
-    <a class="active" href="index.html">Overview</a>
+  <nav id="m" aria-label="Main">
+    <a class="active" aria-current="page" href="index.html">Overview</a>
     <a href="how-it-works.html">How it works</a>
     <a href="features.html">Features</a>
-    <a href="faq.html">FAQ</a>
+    <a href="faq.html">Questions</a>
   <a class="nav-contact" href="contact.html">Contact</a></nav>
   <a class="btn primary cta" href="contact.html">Request a demo</a>
 </div></header>
+<main id="main">
 
 <!-- HERO -->
 <section class="hero"><div class="wrap grid">
@@ -57,20 +62,20 @@
   </div>
   <div class="vis">
     <div class="panel">
-      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">Results — Windows 11 · V2R9</span></div>
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">Results · Windows 11 · V2R9</span></div>
       <div class="tools"><span class="chip sel">All results</span><span class="chip q">Needs fix</span><span class="chip q">Exceptions</span></div>
       <table>
         <tr><td class="id">V-253260</td><td class="ti">BitLocker PIN for pre-boot authentication</td><td><span class="st pass">PASS</span></td></tr>
-        <tr><td class="id">V-253283</td><td class="ti">SEHOP must be enabled</td><td><span class="st fix">FIXED</span></td></tr>
+        <tr><td class="id">V-253284</td><td class="ti">SEHOP must be enabled</td><td><span class="st fix">FIXED</span></td></tr>
         <tr><td class="id">V-253301</td><td class="ti">Maximum password age (60 days)</td><td><span class="st exc">EXCEPTION</span></td></tr>
-        <tr><td class="id">V-253355</td><td class="ti">PowerShell script block logging</td><td><span class="st fix">FIXED</span></td></tr>
-        <tr><td class="id">V-253442</td><td class="ti">Legacy TLS 1.0 must be disabled</td><td><span class="st need">NEEDS FIX</span></td></tr>
+        <tr><td class="id">V-253414</td><td class="ti">PowerShell script block logging</td><td><span class="st fix">FIXED</span></td></tr>
+        <tr><td class="id">V-253444</td><td class="ti">Lock after 15 minutes without use</td><td><span class="st need">NEEDS FIX</span></td></tr>
       </table>
-      <div class="foot"><span><b>847</b> checked</span><span><b>812</b> pass</span><span><b>28</b> fixed</span><span><b>5</b> exceptions</span><span><b>2</b> hosts</span></div>
+      <div class="foot"><span><b>438</b> checked</span><span><b>319</b> pass</span><span><b>28</b> fixed</span><span><b>5</b> exceptions</span><span><b>2</b> need a fix</span><span><b>84</b> manual</span></div>
     </div>
     <div class="ask-float">
-      <div class="q">“Why did V-253442 fail, and how do I fix it?”</div>
-      <div class="a"><b>TLS 1.0 is still enabled</b> in the SCHANNEL registry on WEB-07. The benchmark wants it off. The fix sets <b>Enabled = 0</b> for TLS 1.0 Client and Server — run a dry run first to see the exact keys.</div>
+      <div class="q">“Why did V-253444 fail, and how do I fix it?”</div>
+      <div class="a"><b>DESK-07 has no lock time set.</b> The benchmark wants the screen to lock after 15 minutes or less. The fix sets <b>InactivityTimeoutSecs = 900</b>. A dry run shows you the exact key first.</div>
     </div>
   </div>
 </div></section>
@@ -88,7 +93,7 @@
   <div class="sec-head">
     <div class="kicker">What it is</div>
     <h2>Security compliance that doesn't eat your week</h2>
-    <p class="lead" style="margin-top:14px">A STIG is a published set of hardening rules for a system — how the registry, audit policy, user rights and dozens of other settings should be configured to be secure. There can be hundreds per machine, and a new revision lands every few months. STIG Engine takes that off your hands.</p>
+    <p class="lead" style="margin-top:14px">A STIG is a published set of hardening rules for a system: how the registry, audit policy, user rights and dozens of other settings must be set to be secure. There can be hundreds per machine, and a new revision lands every few months. STIG Engine takes that off your hands.</p>
   </div>
 
   <!-- PIPELINE -->
@@ -132,11 +137,11 @@
     </div>
     <div class="pstep p3">
       <div class="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-      <h3>Verify</h3><p>Re-checks after fixing and produces the evidence — reports and checklists you can keep or hand to an auditor.</p>
+      <h3>Verify</h3><p>Re-checks after fixing and produces the evidence: reports and checklists you can keep or hand to an auditor.</p>
     </div>
     <div class="pstep p4">
       <div class="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-      <h3>Ask</h3><p>An assistant built in: ask why a rule failed, what a conflict means, or how to fix it — in plain words.</p>
+      <h3>Ask</h3><p>An assistant built in: ask why a rule failed, what a conflict means, or how to fix it, in plain words.</p>
     </div>
   </div>
 </div></section>
@@ -146,21 +151,19 @@
   <div class="center">
     <span class="playtag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>See it in action</span>
     <h2 style="margin-top:16px">Watch the demo</h2>
-    <p style="margin-top:12px">Two takes on STIG Engine in motion — a quick vertical short, and the full one-minute promo.</p>
+    <p style="margin-top:12px">A quick look, or the full one-minute film. Press play to load the video from YouTube.</p>
   </div>
 
-  <div class="vblock">
-    <div class="vlabel">Quick look · short</div>
-    <div class="vframe">
-      <iframe src="https://www.youtube-nocookie.com/embed/X9IFTb7jOJs" title="STIG Engine — short demo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <div class="videos">
+    <div class="vblock tall">
+      <div class="vlabel">Quick look</div>
+      <button class="player" type="button" data-yt="X9IFTb7jOJs" data-title="STIG Engine, the short" aria-label="Play: STIG Engine, the short"><span class="poster"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M60 104 V76 a48 48 0 0 1 96 0 V104" fill="none" stroke="#6CB2FF" stroke-width="20" stroke-linecap="round"/><rect x="22" y="96" width="172" height="134" rx="24" fill="#2F78C8" stroke="#6CB2FF" stroke-width="8"/><circle cx="108" cy="150" r="14" fill="#0F1B2D"/><path d="M100 156 h16 l-3 34 h-10 z" fill="#0F1B2D"/><path d="M184 118 L244 140 V182 C244 210 220 234 184 248 C148 234 124 210 124 182 V140 Z" fill="#198C4E" stroke="#6CB2FF" stroke-width="10" stroke-linejoin="round"/><path d="M160 180 l17 17 l31 -35" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg><b>STIG Engine</b><span class="slog"><b class="hs1">Check.</b> <b class="hs2">Fix.</b><br><b class="hs3">Verify.</b> <b class="hs4">Ask.</b></span></span><span class="pbtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+      <p class="alt"><a href="https://youtube.com/shorts/X9IFTb7jOJs" target="_blank" rel="noopener noreferrer">Open on YouTube</a></p>
     </div>
-    <p class="alt" style="text-align:center">Or <a href="https://youtube.com/shorts/X9IFTb7jOJs" target="_blank" rel="noopener">open the short on YouTube →</a></p>
-  </div>
-
-  <div class="vblock">
-    <div class="vlabel">Full promo · 1 minute</div>
-    <div class="video16">
-      <iframe src="https://www.youtube-nocookie.com/embed/aB_BGrNlr_o" title="STIG Engine — full promo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <div class="vblock wide">
+      <div class="vlabel">The full film, 1 minute</div>
+      <button class="player" type="button" data-yt="aB_BGrNlr_o" data-title="STIG Engine, the full film" aria-label="Play: STIG Engine, the full film"><span class="poster"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M60 104 V76 a48 48 0 0 1 96 0 V104" fill="none" stroke="#6CB2FF" stroke-width="20" stroke-linecap="round"/><rect x="22" y="96" width="172" height="134" rx="24" fill="#2F78C8" stroke="#6CB2FF" stroke-width="8"/><circle cx="108" cy="150" r="14" fill="#0F1B2D"/><path d="M100 156 h16 l-3 34 h-10 z" fill="#0F1B2D"/><path d="M184 118 L244 140 V182 C244 210 220 234 184 248 C148 234 124 210 124 182 V140 Z" fill="#198C4E" stroke="#6CB2FF" stroke-width="10" stroke-linejoin="round"/><path d="M160 180 l17 17 l31 -35" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg><b>STIG Engine</b><span class="slog"><b class="hs1">Check.</b> <b class="hs2">Fix.</b> <b class="hs3">Verify.</b> <b class="hs4">Ask.</b></span></span><span class="pbtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+      <p class="alt"><a href="https://youtu.be/aB_BGrNlr_o" target="_blank" rel="noopener noreferrer">Open on YouTube</a></p>
     </div>
   </div>
 </div></section>
@@ -170,7 +173,7 @@
   <div class="copy">
     <div class="kicker" style="color:var(--brand);font-weight:600;font-size:14px">The assistant inside it</div>
     <h2>You describe what you want. It does the rest.</h2>
-    <p>For years we've bent to the machine — exact syntax, exact clicks. STIG Engine flips that. Ask in loose words and it answers from what it actually found on your machines, not from a generic manual.</p>
+    <p>For years we've bent to the machine: exact syntax, exact clicks. STIG Engine flips that. Ask in loose words and it answers from what it actually found on your machines, not from a generic manual.</p>
     <ul class="ticks">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Explains why a specific rule failed on a specific host</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Untangles Group Policy conflicts in plain language</li>
@@ -182,7 +185,7 @@
       <div class="top"><span class="d"></span>Ask your fleet</div>
       <div class="body">
         <div class="bub u">What does this GPO conflict on KIOSK-04 mean?</div>
-        <div class="bub b"><span class="tag">GPO conflict</span>A Group Policy is setting <b>Maximum password age</b> to 90 days, but the benchmark wants 60 or less. Because the GPO wins at refresh, fixing it locally won't hold — the setting has to change in the policy, or the host needs a documented exception.</div>
+        <div class="bub b"><span class="tag">GPO conflict</span>A Group Policy is setting <b>Maximum password age</b> to 90 days, but the benchmark wants 60 or less. Because the GPO wins at refresh, fixing it locally won't hold. The setting has to change in the policy, or the host needs a documented exception.</div>
         <div class="bub u">Add an exception for it, approved by me, 6 months.</div>
         <div class="bub b"><span class="tag">Exception</span>Recorded for <b>KIOSK-04 · V-253301</b>, expires in 6 months. The rule stays checked and shows as <b>EXCEPTION</b> on reports, but won't be changed until then.</div>
       </div>
@@ -196,7 +199,7 @@
   <div class="fgrid">
     <div class="fcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></div><h3>Parallel over the network</h3><p>Runs against many machines at once over WinRM, with no agent to install on each one.</p></div>
     <div class="fcard a"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div><h3>Dry run first</h3><p>See exactly what would change before a single setting is written. No surprises on production.</p></div>
-    <div class="fcard g"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></div><h3>Audit evidence</h3><p>STIG Viewer checklists (.ckl / .cklb) and CSV reports, saved per host and per month.</p></div>
+    <div class="fcard g"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></div><h3>Audit evidence</h3><p>STIG Viewer checklists (.ckl / .cklb) for each machine, and reports in Excel, PDF and CSV.</p></div>
     <div class="fcard v"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a2 2 0 0 1 2-2h8l6 6v2"/><path d="M14 2v6h6M4 15h10m-10 4h7"/></svg></div><h3>Documented exceptions</h3><p>Approve a rule for specific machines, with a justification and an expiry, and it's honored on every run.</p></div>
     <div class="fcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Scheduled runs</h3><p>Keep machines compliant on a cadence, with results rolled up over time.</p></div>
     <div class="fcard g"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/></svg></div><h3>GPO conflict detection</h3><p>Flags where a Group Policy overrides the benchmark, so a fix that wouldn't hold isn't a mystery.</p></div>
@@ -215,21 +218,16 @@
     <a class="btn onink" href="how-it-works.html">How it works</a>
   </div>
 </div></div></section>
+</main>
 
 <!-- FOOTER -->
-<footer class="ft"><div class="wrap">
-  <div class="top">
-    <div>
-      <a class="brand" href="index.html" style="color:#fff">
-        <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M60 104 V76 a48 48 0 0 1 96 0 V104" fill="none" stroke="#6CB2FF" stroke-width="20" stroke-linecap="round"/><rect x="22" y="96" width="172" height="134" rx="24" fill="#2F78C8" stroke="#6CB2FF" stroke-width="8"/><circle cx="108" cy="150" r="14" fill="#0F1B2D"/><path d="M100 156 h16 l-3 34 h-10 z" fill="#0F1B2D"/><path d="M184 118 L244 140 V182 C244 210 220 234 184 248 C148 234 124 210 124 182 V140 Z" fill="#198C4E" stroke="#6CB2FF" stroke-width="10" stroke-linejoin="round"/><path d="M160 180 l17 17 l31 -35" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        STIG Engine
-      </a>
-      <p class="about">Security compliance for Windows fleets, in plain language. Check. Fix. Verify. Ask.</p>
-    </div>
-    <div><h4>Product</h4><ul><li><a href="index.html">Overview</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="features.html">Features</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-    <div><h4>Concepts</h4><ul><li><a href="how-it-works.html#check">Check &amp; scan</a></li><li><a href="how-it-works.html#fix">Fix &amp; dry run</a></li><li><a href="how-it-works.html#verify">Verify &amp; report</a></li><li><a href="how-it-works.html#ask">The assistant</a></li></ul></div>
-  </div>
-  <p class="legal"><span class="by">STIG Engine — developed by Mohan Karki.</span> © 2026. All rights reserved. STIG Engine is an independent product. It is not affiliated with, endorsed by, or sponsored by DISA or the U.S. government. “STIG” and “SCAP” refer to publicly available security standards.</p>
+<footer class="ft"><div class="wrap in">
+<div class="f1"><a class="brand" href="index.html"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M60 104 V76 a48 48 0 0 1 96 0 V104" fill="none" stroke="#6CB2FF" stroke-width="20" stroke-linecap="round"/><rect x="22" y="96" width="172" height="134" rx="24" fill="#2F78C8" stroke="#6CB2FF" stroke-width="8"/><circle cx="108" cy="150" r="14" fill="#0F1B2D"/><path d="M100 156 h16 l-3 34 h-10 z" fill="#0F1B2D"/><path d="M184 118 L244 140 V182 C244 210 220 234 184 248 C148 234 124 210 124 182 V140 Z" fill="#198C4E" stroke="#6CB2FF" stroke-width="10" stroke-linejoin="round"/><path d="M160 180 l17 17 l31 -35" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>STIG Engine</a><p class="slog"><b class="hs1">Check.</b> <b class="hs2">Fix.</b> <b class="hs3">Verify.</b> <b class="hs4">Ask.</b></p><p class="ab">Security compliance for Windows fleets, in plain language. Runs on Windows PowerShell 5.1, with no agent on the machines it checks.</p></div>
+<div class="f2"><p class="by">Developed by</p><p class="who">Mohan Karki</p><p class="gh"><a href="https://github.com/b4anjan" target="_blank" rel="noopener noreferrer">Visit my personal GitHub</a><a class="dl" href="https://safe.menlosecurity.com/https://github.com/b4anjan" target="_blank" rel="noopener noreferrer" aria-label="Visit my personal GitHub, Gov link">Gov</a></p><p class="gu">GitHub: b4anjan</p></div>
+<div class="f3"><h2>My projects</h2><ul><li class="c1"><a href="https://b4anjan.github.io/Patch-Engine/" target="_blank" rel="noopener noreferrer">Patch Engine</a><a class="dl" href="https://safe.menlosecurity.com/https://b4anjan.github.io/Patch-Engine/" target="_blank" rel="noopener noreferrer" aria-label="Patch Engine, Gov link">Gov</a><span>Checks, updates and repairs Windows computers</span></li><li class="c2"><a href="https://b4anjan.github.io/STIG_Engine/" target="_blank" rel="noopener noreferrer">STIG Engine</a><a class="dl" href="https://safe.menlosecurity.com/https://b4anjan.github.io/STIG_Engine/" target="_blank" rel="noopener noreferrer" aria-label="STIG Engine, Gov link">Gov</a><span>Checks and fixes security settings</span></li><li class="c3"><a href="https://photosharenow.com/" target="_blank" rel="noopener noreferrer">PhotoShareNow</a><a class="dl" href="https://safe.menlosecurity.com/https://photosharenow.com/" target="_blank" rel="noopener noreferrer" aria-label="PhotoShareNow, Gov link">Gov</a><span>Shares photos with the people you choose</span></li><li class="c4"><a href="https://b4anjan.github.io/Sano_Sathi/" target="_blank" rel="noopener noreferrer">Sano Sathi</a><a class="dl" href="https://safe.menlosecurity.com/https://b4anjan.github.io/Sano_Sathi/" target="_blank" rel="noopener noreferrer" aria-label="Sano Sathi, Gov link">Gov</a><span>Learning in Nepali and English, for children</span></li></ul></div>
+<div class="f4"><h2>On this site</h2><nav aria-label="All pages"><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="faq.html">Questions</a><a href="index.html#watch">Watch the demo</a><a href="faq.html#requirements">Requirements</a><a href="contact.html">Contact</a></nav></div>
+<div class="f5"><p>Copyright 2026 Mohan Karki. All rights reserved.</p><p>Machine names and results in the examples are made up.</p><button id="motion" type="button">Pause motion</button></div>
+<p class="legal">STIG Engine is an independent product. It is not affiliated with, endorsed by, or sponsored by DISA or the U.S. government. “STIG” and “SCAP” refer to publicly available security standards.</p>
 </div></footer>
 
 </body>

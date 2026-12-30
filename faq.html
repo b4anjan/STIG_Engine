@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FAQ &amp; About — STIG Engine</title>
+<title>Questions and requirements | STIG Engine</title>
 <meta name="description" content="Common questions about STIG Engine: what a STIG is, whether it needs an agent, which systems it covers, how exceptions work, and its relationship to DISA.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -11,31 +11,36 @@
 <meta name="theme-color" content="#0d1a2b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STIG Engine">
-<meta property="og:title" content="FAQ &amp; About — STIG Engine">
+<meta property="og:title" content="Questions and requirements | STIG Engine">
 <meta property="og:description" content="Common questions about STIG Engine: what a STIG is, whether it needs an agent, which systems it covers, how exceptions work, and its relationship to DISA.">
 <meta property="og:url" content="https://b4anjan.github.io/STIG_Engine/faq.html">
 <meta property="og:image" content="https://b4anjan.github.io/STIG_Engine/og-image.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="628">
-<meta property="og:image:alt" content="STIG Engine — Check. Fix. Verify. Ask.">
+<meta property="og:image:alt" content="STIG Engine. Check. Fix. Verify. Ask.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://b4anjan.github.io/STIG_Engine/faq.html">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a STIG?", "acceptedAnswer": {"@type": "Answer", "text": "A STIG (Security Technical Implementation Guide) is a published set of hardening rules for a system: how the registry, audit policy, user rights and many other settings should be configured to be secure. There can be hundreds of rules for a single machine, and they're revised periodically. STIG Engine reads these benchmarks and applies them for you."}}, {"@type": "Question", "name": "Does it install an agent on every machine?", "acceptedAnswer": {"@type": "Answer", "text": "No. STIG Engine works over WinRM, the remote-management service already built into Windows, so there's nothing to install on each target. You run it from one place and point it at the machines you manage."}}, {"@type": "Question", "name": "Will it change my machines without warning?", "acceptedAnswer": {"@type": "Answer", "text": "No. A dry run writes nothing and shows exactly what would change first. The live run only applies changes you've chosen to make, and every change is recorded. Always test on a representative machine and keep a way back: a snapshot, a backup, or a known-good Group Policy."}}, {"@type": "Question", "name": "Can I undo a change?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. STIG Engine records the old value before it changes a setting. You can put back one change, one rule or a whole run. It always shows a preview first. If a Group Policy sets the value again later, it tells you."}}, {"@type": "Question", "name": "What if a machine has to stay different on purpose?", "acceptedAnswer": {"@type": "Answer", "text": "Record a documented exception: the rule, the machines or OU it applies to, a justification, who approved it, and an expiry date. STIG Engine still checks that rule and shows it as an exception on reports, but never changes it until the exception expires."}}, {"@type": "Question", "name": "Which systems does it cover?", "acceptedAnswer": {"@type": "Answer", "text": "Windows desktops and servers, with the published benchmarks. It also reads the benchmarks for Microsoft 365 Apps, Microsoft Edge, Defender Antivirus, Windows Firewall and Adobe Acrobat. You load the benchmark file, and STIG Engine shows which of its rules it can check and fix by itself, and which need a person."}}, {"@type": "Question", "name": "What does the assistant actually do?", "acceptedAnswer": {"@type": "Answer", "text": "It answers questions about your results in plain words: why a rule failed on a machine, what a Group Policy conflict means, what a raw error is telling you, and how to fix something. It works from what the run found on your machines, and it can run the read-only checks itself. It never makes changes on its own. By itself it answers from STIG Engine, and nothing leaves your network. You can also connect an AI service with your own key. Then your question goes to that service, and computer and user names are replaced first."}}, {"@type": "Question", "name": "Does it need the internet?", "acceptedAnswer": {"@type": "Answer", "text": "No. The benchmarks are files that you load, and everything runs inside your own network. Only an AI service, if you choose to connect one, needs a connection."}}, {"@type": "Question", "name": "Can I download it or try it?", "acceptedAnswer": {"@type": "Answer", "text": "There is no public download yet. Request a demo to see it run live and to talk about your environment."}}, {"@type": "Question", "name": "Is it affiliated with DISA or the government?", "acceptedAnswer": {"@type": "Answer", "text": "No. STIG Engine is an independent product. It is not affiliated with, endorsed by, or sponsored by DISA or the U.S. government. It reads the publicly available STIG and SCAP benchmarks, which are free for anyone to download and use."}}, {"@type": "Question", "name": "Who made it?", "acceptedAnswer": {"@type": "Answer", "text": "STIG Engine is developed by Mohan Karki. To ask a question or see it running, get in touch."}}]}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the text</a>
 
 <header class="nav"><div class="wrap row">
   <a class="brand" href="index.html"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M60 104 V76 a48 48 0 0 1 96 0 V104" fill="none" stroke="#6CB2FF" stroke-width="20" stroke-linecap="round"/><rect x="22" y="96" width="172" height="134" rx="24" fill="#2F78C8" stroke="#6CB2FF" stroke-width="8"/><circle cx="108" cy="150" r="14" fill="#0F1B2D"/><path d="M100 156 h16 l-3 34 h-10 z" fill="#0F1B2D"/><path d="M184 118 L244 140 V182 C244 210 220 234 184 248 C148 234 124 210 124 182 V140 Z" fill="#198C4E" stroke="#6CB2FF" stroke-width="10" stroke-linejoin="round"/><path d="M160 180 l17 17 l31 -35" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>STIG Engine</a>
-  <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('m').classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101e30" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  <nav id="m"><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a class="active" href="faq.html">FAQ</a><a class="nav-contact" href="contact.html">Contact</a></nav>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-controls="m" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101e30" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <nav id="m" aria-label="Main"><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a class="active" aria-current="page" href="faq.html">Questions</a><a class="nav-contact" href="contact.html">Contact</a></nav>
   <a class="btn primary cta" href="contact.html">Request a demo</a>
 </div></header>
+<main id="main">
 
 <div class="phead"><div class="wrap in">
-  <div class="kicker">FAQ &amp; About</div>
+  <div class="kicker">Questions</div>
   <h1>Questions, answered plainly</h1>
-  <p>The things people ask first about STIG Engine — what it is, what it needs, and where it fits.</p>
+  <p>The things people ask first about STIG Engine: what it is, what it needs, and where it fits.</p>
 </div></div>
 
 <section><div class="wrap">
@@ -44,13 +49,19 @@
 
     <details class="q"><summary>Does it install an agent on every machine?<span class="pl"></span></summary><div class="ans">No. STIG Engine works over WinRM, the remote-management service already built into Windows, so there's nothing to install on each target. You run it from one place and point it at the machines you manage.</div></details>
 
-    <details class="q"><summary>Will it change my machines without warning?<span class="pl"></span></summary><div class="ans">No. A dry run writes nothing and shows exactly what would change first. The live run only applies changes you've chosen to make, and every change is recorded. Always test on a representative machine and keep a rollback position — a snapshot, a backup, or a known-good Group Policy.</div></details>
+    <details class="q"><summary>Will it change my machines without warning?<span class="pl"></span></summary><div class="ans">No. A dry run writes nothing and shows exactly what would change first. The live run only applies changes you've chosen to make, and every change is recorded. Always test on a representative machine and keep a way back: a snapshot, a backup, or a known-good Group Policy.</div></details>
+
+    <details class="q"><summary>Can I undo a change?<span class="pl"></span></summary><div class="ans">Yes. STIG Engine records the old value before it changes a setting. You can put back one change, one rule or a whole run. It always shows a preview first. If a Group Policy sets the value again later, it tells you.</div></details>
 
     <details class="q"><summary>What if a machine has to stay different on purpose?<span class="pl"></span></summary><div class="ans">Record a documented exception: the rule, the machines or OU it applies to, a justification, who approved it, and an expiry date. STIG Engine still checks that rule and shows it as an exception on reports, but never changes it until the exception expires.</div></details>
 
-    <details class="q"><summary>Which systems does it cover?<span class="pl"></span></summary><div class="ans">STIG Engine focuses on Windows — desktops and servers — using the published Windows benchmarks. It's built on PowerShell and a Windows desktop interface.</div></details>
+    <details class="q"><summary>Which systems does it cover?<span class="pl"></span></summary><div class="ans">Windows desktops and servers, with the published benchmarks. It also reads the benchmarks for Microsoft 365 Apps, Microsoft Edge, Defender Antivirus, Windows Firewall and Adobe Acrobat. You load the benchmark file, and STIG Engine shows which of its rules it can check and fix by itself, and which need a person.</div></details>
 
-    <details class="q"><summary>What does the assistant actually do?<span class="pl"></span></summary><div class="ans">It answers questions about your results in plain words — why a rule failed on a host, what a Group Policy conflict means, what a raw error is telling you, and how to fix something. It works from what the run found on your machines, and it can run the read-only checks itself. It doesn't make changes on its own, and it doesn't send anything outside your network.</div></details>
+    <details class="q"><summary>What does the assistant actually do?<span class="pl"></span></summary><div class="ans">It answers questions about your results in plain words: why a rule failed on a machine, what a Group Policy conflict means, what a raw error is telling you, and how to fix something. It works from what the run found on your machines, and it can run the read-only checks itself. It never makes changes on its own. By itself it answers from STIG Engine, and nothing leaves your network. You can also connect an AI service with your own key. Then your question goes to that service, and computer and user names are replaced first.</div></details>
+
+    <details class="q"><summary>Does it need the internet?<span class="pl"></span></summary><div class="ans">No. The benchmarks are files that you load, and everything runs inside your own network. Only an AI service, if you choose to connect one, needs a connection.</div></details>
+
+    <details class="q"><summary>Can I download it or try it?<span class="pl"></span></summary><div class="ans">There is no public download yet. <a href="contact.html">Request a demo</a> to see it run live and to talk about your environment.</div></details>
 
     <details class="q"><summary>Is it affiliated with DISA or the government?<span class="pl"></span></summary><div class="ans">No. STIG Engine is an independent product. It is not affiliated with, endorsed by, or sponsored by DISA or the U.S. government. It reads the publicly available STIG and SCAP benchmarks, which are free for anyone to download and use.</div></details>
 
@@ -63,8 +74,8 @@
     <div class="reqs">
       <div class="box"><h3>Where it runs</h3><ul><li>One Windows admin workstation</li><li>Windows PowerShell 5.1, built into Windows</li><li>No third-party libraries or add-ons to install</li></ul></div>
       <div class="box"><h3>What it manages</h3><ul><li>Windows 10 and 11 desktops</li><li>Windows Server 2019 and 2022</li><li>Machines reachable over WinRM, Windows' built-in remote management</li><li>No agent installed on any target</li></ul></div>
-      <div class="box"><h3>Permissions and safety</h3><ul><li>An account with administrator rights on the target machines</li><li>Dry run first: nothing is written until you choose to apply</li><li>Every change recorded, host by host</li></ul></div>
-      <div class="box"><h3>Your data</h3><ul><li>The assistant doesn't send anything outside your network</li><li>Results export as STIG Viewer checklists (.ckl / .cklb) and CSV</li></ul></div>
+      <div class="box"><h3>Permissions and safety</h3><ul><li>An account with administrator rights on the target machines</li><li>Dry run first: nothing is written until you choose to apply</li><li>The old value is recorded before every change, so it can be undone</li></ul></div>
+      <div class="box"><h3>Your data</h3><ul><li>Results stay on your own computers</li><li>Nothing is sent out unless you connect an AI service. Names of computers and people are replaced first</li><li>Results export as STIG Viewer checklists (.ckl / .cklb), Excel, PDF and CSV</li></ul></div>
     </div>
   </div>
 
@@ -79,15 +90,15 @@
   <div class="t"><h2>Still have a question?</h2><p>Ask it directly, or request a live walkthrough. Messages go straight to the developer.</p></div>
   <div class="acts"><a class="btn light" href="contact.html">Contact us</a><a class="btn onink" href="how-it-works.html">How it works</a></div>
 </div></div></section>
+</main>
 
-<footer class="ft"><div class="wrap">
-  <div class="top">
-    <div><a class="brand" href="index.html" style="color:#fff"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M60 104 V76 a48 48 0 0 1 96 0 V104" fill="none" stroke="#6CB2FF" stroke-width="20" stroke-linecap="round"/><rect x="22" y="96" width="172" height="134" rx="24" fill="#2F78C8" stroke="#6CB2FF" stroke-width="8"/><circle cx="108" cy="150" r="14" fill="#0F1B2D"/><path d="M100 156 h16 l-3 34 h-10 z" fill="#0F1B2D"/><path d="M184 118 L244 140 V182 C244 210 220 234 184 248 C148 234 124 210 124 182 V140 Z" fill="#198C4E" stroke="#6CB2FF" stroke-width="10" stroke-linejoin="round"/><path d="M160 180 l17 17 l31 -35" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>STIG Engine</a>
-      <p class="about">Security compliance for Windows fleets, in plain language.</p></div>
-    <div><h4>Product</h4><ul><li><a href="index.html">Overview</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="features.html">Features</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-    <div><h4>More</h4><ul><li><a href="how-it-works.html#ask">The assistant</a></li><li><a href="features.html">Features</a></li></ul></div>
-  </div>
-  <p class="legal"><span class="by">STIG Engine — developed by Mohan Karki.</span> © 2026. All rights reserved. Not affiliated with, endorsed by, or sponsored by DISA or the U.S. government. “STIG” and “SCAP” refer to publicly available security standards.</p>
+<footer class="ft"><div class="wrap in">
+<div class="f1"><a class="brand" href="index.html"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M60 104 V76 a48 48 0 0 1 96 0 V104" fill="none" stroke="#6CB2FF" stroke-width="20" stroke-linecap="round"/><rect x="22" y="96" width="172" height="134" rx="24" fill="#2F78C8" stroke="#6CB2FF" stroke-width="8"/><circle cx="108" cy="150" r="14" fill="#0F1B2D"/><path d="M100 156 h16 l-3 34 h-10 z" fill="#0F1B2D"/><path d="M184 118 L244 140 V182 C244 210 220 234 184 248 C148 234 124 210 124 182 V140 Z" fill="#198C4E" stroke="#6CB2FF" stroke-width="10" stroke-linejoin="round"/><path d="M160 180 l17 17 l31 -35" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>STIG Engine</a><p class="slog"><b class="hs1">Check.</b> <b class="hs2">Fix.</b> <b class="hs3">Verify.</b> <b class="hs4">Ask.</b></p><p class="ab">Security compliance for Windows fleets, in plain language. Runs on Windows PowerShell 5.1, with no agent on the machines it checks.</p></div>
+<div class="f2"><p class="by">Developed by</p><p class="who">Mohan Karki</p><p class="gh"><a href="https://github.com/b4anjan" target="_blank" rel="noopener noreferrer">Visit my personal GitHub</a><a class="dl" href="https://safe.menlosecurity.com/https://github.com/b4anjan" target="_blank" rel="noopener noreferrer" aria-label="Visit my personal GitHub, Gov link">Gov</a></p><p class="gu">GitHub: b4anjan</p></div>
+<div class="f3"><h2>My projects</h2><ul><li class="c1"><a href="https://b4anjan.github.io/Patch-Engine/" target="_blank" rel="noopener noreferrer">Patch Engine</a><a class="dl" href="https://safe.menlosecurity.com/https://b4anjan.github.io/Patch-Engine/" target="_blank" rel="noopener noreferrer" aria-label="Patch Engine, Gov link">Gov</a><span>Checks, updates and repairs Windows computers</span></li><li class="c2"><a href="https://b4anjan.github.io/STIG_Engine/" target="_blank" rel="noopener noreferrer">STIG Engine</a><a class="dl" href="https://safe.menlosecurity.com/https://b4anjan.github.io/STIG_Engine/" target="_blank" rel="noopener noreferrer" aria-label="STIG Engine, Gov link">Gov</a><span>Checks and fixes security settings</span></li><li class="c3"><a href="https://photosharenow.com/" target="_blank" rel="noopener noreferrer">PhotoShareNow</a><a class="dl" href="https://safe.menlosecurity.com/https://photosharenow.com/" target="_blank" rel="noopener noreferrer" aria-label="PhotoShareNow, Gov link">Gov</a><span>Shares photos with the people you choose</span></li><li class="c4"><a href="https://b4anjan.github.io/Sano_Sathi/" target="_blank" rel="noopener noreferrer">Sano Sathi</a><a class="dl" href="https://safe.menlosecurity.com/https://b4anjan.github.io/Sano_Sathi/" target="_blank" rel="noopener noreferrer" aria-label="Sano Sathi, Gov link">Gov</a><span>Learning in Nepali and English, for children</span></li></ul></div>
+<div class="f4"><h2>On this site</h2><nav aria-label="All pages"><a href="index.html">Overview</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="faq.html">Questions</a><a href="index.html#watch">Watch the demo</a><a href="faq.html#requirements">Requirements</a><a href="contact.html">Contact</a></nav></div>
+<div class="f5"><p>Copyright 2026 Mohan Karki. All rights reserved.</p><p>Machine names and results in the examples are made up.</p></div>
+<p class="legal">STIG Engine is an independent product. It is not affiliated with, endorsed by, or sponsored by DISA or the U.S. government. “STIG” and “SCAP” refer to publicly available security standards.</p>
 </div></footer>
 
 </body>
